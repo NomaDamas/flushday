@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flushday — 오늘의 변기</title>
+  <link rel="stylesheet" href="./styles.css?v=composer-overlap-20260519" />
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#dump" aria-label="Flushday home">
+        <span class="brand__swirl" aria-hidden="true">🚽</span>
+        <span>Flushday</span>
+      </a>
+      <nav class="topnav" aria-label="primary navigation">
+        <a href="#dump" data-i18n="navDump">싸기</a>
+        <a href="#sewer" data-i18n="navSewer">하수구</a>
+        <a href="#my-bowl" data-i18n="navBowl">내 변기</a>
+      </nav>
+      <button class="auth-pill" id="loginOpen" type="button" data-i18n="loginBtn">로그인</button>
+      <button class="auth-pill hidden" id="accountOpen" type="button">내 정보</button>
+      <button class="rule-pill hidden" id="adminOpen" type="button" data-i18n="adminBtn">관리자</button>
+      <button class="rule-pill" data-open-rules type="button" data-i18n="rulesPill">범죄 말고 배설만</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero" aria-label="Flushday introduction">
+      <p class="eyebrow" data-i18n="eyebrow">익명 변기칸 · 실명 없음 · 익명 팔로우</p>
+      <h1 data-i18n="heroTitle">오늘의 변기</h1>
+      <p class="hero__copy" data-i18n="heroCopy">오늘 개똥같은 일을 겪었다면 여기 싸지르고 같이 욕하고 물 내려버려요. 그렇게 잊어요 우리.</p>
+    </section>
+
+    <section class="composer card" id="dump" aria-label="dump composer">
+      <textarea id="dumpBody" maxlength="600" data-i18n-placeholder="composerPlaceholder" placeholder="오늘은 어떤 개똥 같은 경험을 하셨나요? 같이 욕해드릴게요."></textarea>
+      <div class="composer-tools">
+        <div>
+          <p class="tool-label" data-i18n="tagLabel">태그</p>
+          <div class="chip-row" id="categoryChips" aria-label="tag selection"></div>
+        </div>
+        <div class="photo-tool">
+          <p class="tool-label" data-i18n="photoLabel">사진</p>
+          <label class="photo-picker" for="dumpImage">
+            <input id="dumpImage" type="file" accept="image/*" />
+            <span class="photo-picker__icon">📷</span>
+            <span data-i18n="photoCta">사진 추가</span>
+            <small data-i18n="photoHint">인스타처럼 한 장만 귀엽게</small>
+          </label>
+          <div class="image-preview hidden" id="imagePreview">
+            <img id="previewImage" alt="첨부 이미지 미리보기" />
+            <button type="button" class="ghost-btn mini" id="clearImage" data-i18n="photoRemove">사진 빼기</button>
+          </div>
+        </div>
+      </div>
+      <div class="composer__foot">
+        <span id="charCount">0 / 600</span>
+        <button class="primary-btn" id="postDump" type="button" data-i18n="postBtn">싸지르기</button>
+      </div>
+    </section>
+
+    <section class="toilet-strip" id="toiletStatus" aria-label="private toilet metrics"></section>
+    <section class="flush-nudge hidden" id="flushNudge" aria-label="flush nudge"></section>
+
+    <section class="tabs-card card" id="sewer" aria-label="sewer feed">
+      <div class="section-head compact-feed-head">
+        <div class="feed-title-row">
+          <span class="section-icon" aria-hidden="true">🚽</span>
+          <h2 data-i18n="sewerKicker">욕 모으는 하수구</h2>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="sewer feed tabs">
+        <button class="tab active" data-tab="hot" role="tab" type="button" data-i18n="tabHot">지금 핫한 똥글</button>
+        <button class="tab" data-tab="new" role="tab" type="button" data-i18n="tabNew">누군가 방금싼 똥글</button>
+        <button class="tab" data-tab="old" role="tab" type="button" data-i18n="tabOld">오래 쌓인 똥글</button>
+        <button class="tab personal-tab" data-tab="following" role="tab" type="button" data-i18n="tabFollowing">팔로잉</button>
+        <button class="tab personal-tab" data-tab="my" role="tab" type="button" id="my-bowl" data-i18n="tabMy">내 변기</button>
+      </div>
+      <div class="feed" id="feed" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <section class="admin-panel card hidden" id="adminPanel" aria-label="admin dashboard">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker" data-i18n="adminKicker">하수처리장 관리자</p>
+        <h2 data-i18n="adminTitle">위험물 치우는 뒷방</h2>
+      </div>
+      <button class="ghost-btn" id="adminRefresh" type="button" data-i18n="refresh">새로고침</button>
+    </div>
+    <div class="admin-stats" id="adminStats"></div>
+    <div class="admin-grid">
+      <article>
+        <h3 data-i18n="adminReports">신고함</h3>
+        <div id="adminReportsList" class="admin-list"></div>
+      </article>
+      <article>
+        <h3 data-i18n="adminDumps">배설물</h3>
+        <div id="adminDumpsList" class="admin-list"></div>
+      </article>
+      <article>
+        <h3 data-i18n="adminUsers">사용자</h3>
+        <div id="adminUsersList" class="admin-list"></div>
+      </article>
+      <article class="admin-ai-card">
+        <h3>AI 페르소나</h3>
+        <div id="adminAiPanel" class="admin-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <dialog class="modal" id="authModal" aria-labelledby="authTitle">
+    <div class="modal__body">
+      <p class="section-kicker" data-i18n="authKicker">익명 변기칸 입장권</p>
+      <h2 id="authTitle" data-i18n="loginTitle">로그인</h2>
+      <div class="auth-switch">
+        <button class="tab active" id="loginTab" type="button" data-i18n="loginTitle">로그인</button>
+        <button class="tab" id="signupTab" type="button" data-i18n="signupTitle">가입</button>
+      </div>
+      <form id="authForm" class="stack-form" method="dialog">
+        <label><span data-i18n="emailLabel">이메일</span><input id="authEmail" type="email" autocomplete="email" required /></label>
+        <label><span data-i18n="passwordLabel">비밀번호</span><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" /></label>
+        <label id="aliasField" class="hidden"><span data-i18n="aliasLabel">나만 보는 별명</span><input id="authAlias" type="text" maxlength="40" /></label>
+        <p class="form-note" data-i18n="authNote">계정은 기기 밖에서도 내 변기와 물내림 기록을 찾기 위한 입장권일 뿐, 글과 댓글에는 표시되지 않아요.</p>
+        <div class="modal__actions">
+          <button class="ghost-btn" id="cancelAuth" type="button" data-i18n="cancel">취소</button>
+          <button class="primary-btn" id="authSubmit" type="submit" data-i18n="loginBtn">로그인</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="accountModal" aria-labelledby="accountTitle">
+    <div class="modal__body">
+      <p class="section-kicker" data-i18n="accountKicker">회원정보관리</p>
+      <h2 id="accountTitle" data-i18n="accountTitle">내 변기 입장권</h2>
+      <form id="accountForm" class="stack-form" method="dialog">
+        <label><span data-i18n="emailLabel">이메일</span><input id="accountEmail" type="email" disabled /></label>
+        <label><span data-i18n="aliasLabel">나만 보는 별명</span><input id="accountAlias" type="text" maxlength="40" /></label>
+        <label><span data-i18n="languageLabel">언어</span><select id="accountLocale"><option value="ko">한국어</option><option value="en">English</option></select></label>
+        <div class="modal__actions">
+          <button class="ghost-btn" id="logoutBtn" type="button" data-i18n="logoutBtn">로그아웃</button>
+          <button class="ghost-btn" id="cancelAccount" type="button" data-i18n="cancel">취소</button>
+          <button class="primary-btn" type="submit" data-i18n="saveBtn">저장</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="flushModal" aria-labelledby="flushTitle">
+    <div class="modal__body">
+      <p class="section-kicker" data-i18n="flushKicker">FLUSH RITUAL</p>
+      <h2 id="flushTitle" data-i18n="flushTitle">진짜 물내릴까?</h2>
+      <p data-i18n="flushCopy">이 배설물을 물내리면, 더 이상 네 배설물로 붙잡지 않는다. 받은 욕도, 찝찝함도, 억울함도 같이 하수구로 보낸다.</p>
+      <p class="modal__warning" data-i18n="flushWarn">나중에 다시 건지지 않는다.</p>
+      <div class="modal__actions">
+        <button class="ghost-btn" id="cancelFlush" type="button" data-i18n="flushCancel">아직 변기에 둔다</button>
+        <button class="primary-btn flush" id="confirmFlush" type="button" data-i18n="flushConfirm">응, 내려보내고 잊는다</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="reportModal" aria-labelledby="reportTitle">
+    <div class="modal__body">
+      <p class="section-kicker">REPORT</p>
+      <h2 id="reportTitle" data-i18n="reportTitle">위험물 신고</h2>
+      <p data-i18n="reportCopy">배설은 괜찮지만 범죄·신상털이·협박은 하수구가 아니라 차단함으로 간다.</p>
+      <select id="reportReason" aria-label="report reason">
+        <option data-i18n="reportDoxx">신상털이</option>
+        <option data-i18n="reportThreat">협박/폭력</option>
+        <option data-i18n="reportHate">혐오/괴롭힘</option>
+        <option data-i18n="reportCrisis">자해/위기</option>
+        <option data-i18n="reportSpam">스팸</option>
+        <option data-i18n="reportOther">기타</option>
+      </select>
+      <div class="modal__actions">
+        <button class="ghost-btn" id="cancelReport" type="button" data-i18n="cancel">취소</button>
+        <button class="danger-btn" id="confirmReport" type="button" data-i18n="reportBtn">신고하기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <nav class="mobile-dock" aria-label="mobile quick actions">
+    <button type="button" data-go="dump" data-i18n="navDump">싸기</button>
+    <button type="button" data-go="sewer" data-i18n="navSewer">하수구</button>
+    <button type="button" data-go="my" data-i18n="navBowl">내 변기</button>
+    <button type="button" data-go="account" data-i18n="accountShort">정보</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js?v=ai-notifications-20260519"></script>
+</body>
+</html>

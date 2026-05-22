@@ -1,0 +1,78 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Flushday service symbol</title>
+  <desc id="desc">A cute anonymous toilet-shaped social network where bad daily experiences become small posts, receive short roasts, and are flushed away.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF5B8"/>
+      <stop offset="0.48" stop-color="#FFD5E5"/>
+      <stop offset="1" stop-color="#BDEBFF"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="310" y1="122" x2="808" y2="574" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DDF7FF"/>
+    </linearGradient>
+    <linearGradient id="water" x1="438" y1="298" x2="746" y2="458" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69E1FF"/>
+      <stop offset="1" stop-color="#5577FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#4B2D5E" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" rx="44" fill="url(#bg)"/>
+  <circle cx="162" cy="122" r="74" fill="#FFFFFF" opacity="0.52"/>
+  <circle cx="1040" cy="502" r="94" fill="#FFFFFF" opacity="0.46"/>
+  <circle cx="961" cy="118" r="36" fill="#7A5CFF" opacity="0.16"/>
+  <circle cx="226" cy="505" r="42" fill="#05B99D" opacity="0.16"/>
+
+  <g filter="url(#shadow)">
+    <rect x="402" y="104" width="360" height="150" rx="58" fill="url(#bowl)" stroke="#2D2352" stroke-width="12"/>
+    <rect x="442" y="76" width="280" height="68" rx="34" fill="#FFFFFF" stroke="#2D2352" stroke-width="10"/>
+    <circle cx="684" cy="110" r="14" fill="#FF668A" stroke="#2D2352" stroke-width="7"/>
+    <path d="M331 250C337 194 382 165 438 165H728C788 165 837 211 837 270C837 401 746 525 584 525C421 525 316 410 331 250Z" fill="url(#bowl)" stroke="#2D2352" stroke-width="14"/>
+    <ellipse cx="584" cy="323" rx="202" ry="126" fill="#FFFFFF" stroke="#2D2352" stroke-width="12"/>
+    <ellipse cx="584" cy="332" rx="146" ry="82" fill="url(#water)"/>
+    <path d="M515 321C560 289 628 291 666 323C620 311 573 356 515 321Z" fill="#FFFFFF" opacity="0.48"/>
+    <path d="M461 523H706L759 574H406L461 523Z" fill="#FFFFFF" stroke="#2D2352" stroke-width="12" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(545 270)">
+    <path d="M39 0C78 32 106 55 101 100C97 140 61 164 12 164C-37 164-75 140-78 101C-82 56-18 39 39 0Z" fill="#9B6A3C" stroke="#2D2352" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="-22" cy="76" r="9" fill="#2D2352"/>
+    <circle cx="47" cy="76" r="9" fill="#2D2352"/>
+    <path d="M-12 115C4 127 29 127 44 112" stroke="#2D2352" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-35 31C-10 45 19 43 41 24" stroke="#FFD76B" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M184 186C184 150 214 121 251 121H383C420 121 450 150 450 186V220C450 257 420 286 383 286H303L249 331V286C213 285 184 256 184 220V186Z" fill="#FFFFFF" stroke="#2D2352" stroke-width="10" stroke-linejoin="round"/>
+    <text x="231" y="185" fill="#2D2352" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="900">아 개빡</text>
+    <text x="233" y="235" fill="#FF5A7D" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="900">+ 같이 욕함</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M785 136C785 100 814 72 850 72H1007C1043 72 1072 100 1072 136V180C1072 216 1043 245 1007 245H949L894 292V245H850C814 245 785 216 785 180V136Z" fill="#2D2352"/>
+    <path d="M823 135H1034" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" opacity="0.94"/>
+    <path d="M823 180H987" stroke="#FFDE59" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="1018" cy="181" r="13" fill="#FF668A"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="810" y="371" width="232" height="82" rx="41" fill="#FFFFFF" stroke="#2D2352" stroke-width="10"/>
+    <text x="858" y="426" fill="#2D2352" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="900">AI x 10</text>
+    <circle cx="832" cy="411" r="14" fill="#6DE86B" stroke="#2D2352" stroke-width="7"/>
+  </g>
+
+  <g>
+    <path d="M851 482C902 521 990 522 1049 480" stroke="#2D2352" stroke-width="12" stroke-linecap="round"/>
+    <path d="M1047 480L1013 473L1030 508" stroke="#2D2352" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="845" y="560" fill="#2D2352" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="900">flush it away</text>
+  </g>
+
+  <text x="88" y="554" fill="#2D2352" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="1000" letter-spacing="-2">Flushday</text>
+  <text x="93" y="597" fill="#2D2352" opacity="0.76" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800">anonymous daily rant SNS · roast together · forget on purpose</text>
+</svg>

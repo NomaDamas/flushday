@@ -1,0 +1,20 @@
+{
+  "name": "flushday",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Flushday anonymous poop-metaphor SNS full-stack demo",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.js",
+    "test:browser": "node tests/browser-smoke.test.js",
+    "verify": "npm test && npm run test:browser",
+    "test:ai-real": "node scripts/test-real-ai-public.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0"
+  }
+}
